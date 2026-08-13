@@ -1,13 +1,37 @@
-.PHONY: all clean
+.PHONY: all distclean
 
-all: tinylisp \
-	tinylisp-extras-expand
+TARGETS=tinylisp \
+	tinylisp-commented \
+	tinylisp-extras \
+	tinylisp-opt \
+	tinylisp-float \
+	tinylisp-float-extras \
+	tinylisp-float-opt \
+	tinylisp-extras-expand \
+#	lisp850 \
+#	lisp850-opt
 
+all: $(TARGETS)
+
+##############################################################################
 tinylisp: tinylisp.c
-	gcc -o tinylisp tinylisp.c
+	cc -o tinylisp tinylisp.c
+
+tinylisp-commented: tinylisp-commented.c
+	cc -o tinylisp-commented tinylisp-commented.c
+
+tinylisp-extras: tinylisp-extras.c
+	cc -o tinylisp-extras tinylisp-extras.c -lreadline
+
+tinylisp-float-extras: tinylisp-float-extras.c
+	cc -o tinylisp-float-extras tinylisp-float-extras.c -lreadline
 
 tinylisp-extras-expand: tinylisp-extras-expand.c
-	gcc -o tinylisp-extras-expand tinylisp-extras-expand.c -lreadline
+	cc -o tinylisp-extras-expand tinylisp-extras-expand.c -lreadline
 
-clean:
-	rm tinylisp tinylisp-extras-expand
+#lisp850:
+#lisp850-opt:
+
+##############################################################################
+distclean:
+	rm -rf $(TARGETS)
